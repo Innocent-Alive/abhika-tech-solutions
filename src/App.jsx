@@ -1,102 +1,36 @@
-import React, { useState, useEffect, useRef } from "react";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Services from "./components/Services";
-import Team from "./components/Team";
-import Testimonials from "./components/Testimonials";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import Loader from "./components/Loader";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Projects from "./components/Projects";
-import FAQ from "./components/FAQ";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout";
+import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
+import ServicesPage from "./pages/ServicesPage";
+import ServicePage from "./pages/ServicePage";
+import ProjectsPage from "./pages/ProjectsPage";
+import TeamPage from "./pages/TeamPage";
+import FaqPage from "./pages/FaqPage";
+import ContactPage from "./pages/ContactPage";
+import TestimonialsPage from "./pages/TestimonialsPage";
+import LegalPage from "./pages/LegalPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
-gsap.registerPlugin(ScrollTrigger);
-
-const App = () => {
-  const [loading, setLoading] = useState(true);
-  const mainRef = useRef(null);
-
-  useEffect(() => {
-    const handleLoad = () => {
-      setLoading(false);
-    };
-
-    if (document.readyState === "complete") {
-      handleLoad();
-    } else {
-      window.addEventListener("load", handleLoad);
-      // Fallback timer to ensure page shows eventually
-      const fallback = setTimeout(handleLoad, 5000);
-      return () => {
-        window.removeEventListener("load", handleLoad);
-        clearTimeout(fallback);
-      };
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!loading) {
-      const sections = gsap.utils.toArray(".animated-section");
-      sections.forEach((section) => {
-        gsap.fromTo(
-          section,
-          { autoAlpha: 0, y: 50 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: section,
-              start: "top 80%",
-              toggleActions: "play none none none",
-            },
-          }
-        );
-      });
-    }
-  }, [loading]);
-
-  if (loading) {
-    return <Loader />;
-  }
-
+export default function App() {
   return (
-    <div className="bg-background text-text font-header">
-      <Navbar />
-      <main ref={mainRef} className="gap-10">
-        <div className="animated-section">
-          <Hero />
-        </div>
-        <div className="animated-section">
-          <About />
-        </div>
-        <div className="animated-section">
-          <Services />
-        </div>
-        <div className="animated-section">
-          <Team />
-        </div>
-        <div className="animated-section">
-          <Projects />
-        </div>
-        <div className="animated-section">
-          <Testimonials />
-        </div>
-        <div className="animated-section">
-          <FAQ />
-        </div>
-        <div className="animated-section">
-          <Contact />
-        </div>
-        
-      </main>
-      <Footer />
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<HomePage />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="services" element={<ServicesPage />} />
+          <Route path="services/:slug" element={<ServicePage />} />
+          <Route path="projects" element={<ProjectsPage />} />
+          <Route path="team" element={<TeamPage />} />
+          <Route path="faq" element={<FaqPage />} />
+          <Route path="testimonials" element={<TestimonialsPage />} />
+          <Route path="contact" element={<ContactPage />} />
+          <Route path="terms" element={<LegalPage kind="terms" />} />
+          <Route path="policies" element={<LegalPage kind="policies" />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
-};
-
-export default App;
+}

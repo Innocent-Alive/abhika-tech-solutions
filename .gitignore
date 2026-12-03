@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# MCP secrets (keep example committed)
+.cursor/mcp.json
+
+# Stitch generation payloads
+.stitch/
