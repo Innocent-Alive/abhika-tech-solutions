@@ -35,7 +35,7 @@ export function resolveSeo(pathname) {
     "/services": {
       title: "Services · Abhika Tech Solutions",
       description:
-        "Web development, mobile applications, and UI/UX design from Abhika Tech Solutions in Mumbai.",
+        "Web development, mobile applications, UI/UX design, and Cloud & DevOps services from Abhika Tech Solutions in Mumbai.",
     },
     "/projects": {
       title: "Projects · Abhika Tech Solutions",
@@ -45,7 +45,7 @@ export function resolveSeo(pathname) {
     "/team": {
       title: "Team · Abhika Tech Solutions",
       description:
-        "Abhay Kumar Das, Harshika Gawade, Akash Pal, Vaibhav Pednekar, and Rishabh Paswan — the team at Abhika Tech Solutions.",
+        "Abhay Kumar Das, Harshika Gawade, and Vaibhav Pednekar — the team at Abhika Tech Solutions.",
     },
     "/testimonials": {
       title: "What Our Clients Say · Abhika Tech Solutions",

@@ -76,6 +76,20 @@ export const services = [
       "Interactions matched to the audience",
     ],
   },
+  {
+    slug: "cloud-devops-services",
+    index: "04",
+    title: "Cloud & DevOps Services",
+    summary:
+      "Reliable cloud architecture, automated CI/CD pipelines, and resilient infrastructure built to scale with your product.",
+    description:
+      "We design, automate, and manage secure cloud environments and DevOps workflows that keep your applications fast, resilient, and effortless to ship. From containerized deployments and CI/CD pipelines to monitoring and infrastructure-as-code, we help your team deliver reliably at scale.",
+    points: [
+      "Cloud architecture and scalable infrastructure",
+      "Automated CI/CD pipelines and container orchestration",
+      "Monitoring, reliability, and security best practices",
+    ],
+  },
 ];
 
 export const industries = ["Finance", "Healthcare", "Education", "E-commerce"];
@@ -102,32 +116,12 @@ export const team = [
     },
   },
   {
-    name: "Akash Pal",
-    role: "UI/UX & Frontend Developer",
-    imageUrl: "https://avatars.githubusercontent.com/u/127613982?v=4",
-    initials: "AP",
-    social: {
-      github: "https://github.com/palakash26",
-      linkedin: "https://www.linkedin.com/in/akash-pal-29b198279/",
-    },
-  },
-  {
     name: "Vaibhav Pednekar",
     role: "Software Engineer & Tester",
     imageUrl: "https://avatars.githubusercontent.com/u/10902969?v=4",
     initials: "VP",
     social: {
       linkedin: "http://www.linkedin.com/in/vaibhav-pednekar-96a625330",
-    },
-  },
-  {
-    name: "Rishabh Paswan",
-    role: "Business Analyst",
-    imageUrl: "https://avatars.githubusercontent.com/u/135265945",
-    initials: "RP",
-    social: {
-      github: "https://github.com/Codehunter108",
-      linkedin: "https://in.linkedin.com/in/rishabh_paswan",
     },
   },
 ];
@@ -145,46 +139,36 @@ export const projects = [
     status: "completed",
   },
   {
-    id: 2,
-    title: "Mobile Banking App",
+   id: 2,
+    title: "Kalp Academy",
     description:
-      "Secure mobile banking application with biometric authentication, real-time transactions, and comprehensive financial management tools.",
-    category: "mobile",
-    technologies: ["React Native", "Firebase", "Redux", "Biometrics"],
-    completionDate: "2024",
-    teamSize: "6 developers",
+      "A web platform for education classes featuring structured course showcases, batch schedules, study resources, and student inquiry workflows.",
+    category: "web",
+    technologies: ["React", "Tailwind CSS", "Node.js", "MongoDB"],
+    completionDate: "2025",
+    teamSize: "3 developers",
     status: "completed",
   },
   {
     id: 3,
-    title: "Healthcare Management System",
+    title: "BeeQ",
     description:
-      "Comprehensive healthcare management platform for hospitals and clinics with patient records, appointment scheduling, and billing.",
-    category: "web",
-    technologies: ["Vue.js", "Laravel", "MySQL", "Docker"],
-    completionDate: "2023",
-    teamSize: "8 developers",
+      "An AI-integrated mobile application designed to generate, customize, and organize structured question papers efficiently for educators and institutes.",
+    category: "mobile",
+    categories: ["mobile", "ai"],
+    technologies: ["React Native", "AI/LLM", "Node.js", "Firebase"],
+    completionDate: "2025",
+    teamSize: "4 developers",
     status: "completed",
   },
   {
     id: 4,
-    title: "AI-Powered Analytics Dashboard",
+    title: "Class Management App",
     description:
-      "Advanced analytics dashboard with machine learning insights, real-time data visualization, and predictive analytics for business intelligence.",
-    category: "ai",
-    technologies: ["Python", "TensorFlow", "D3.js", "FastAPI"],
-    completionDate: "2024",
-    teamSize: "5 developers",
-    status: "ongoing",
-  },
-  {
-    id: 5,
-    title: "IoT Smart Home System",
-    description:
-      "Integrated smart home automation system with IoT devices, mobile control, and energy management features.",
-    category: "iot",
-    technologies: ["Arduino", "Raspberry Pi", "MQTT", "Flutter"],
-    completionDate: "2023",
+      "A dedicated management application for coaching classes to streamline student attendance, batch scheduling, fee tracking, and parent communication.",
+    category: "mobile",
+    technologies: ["React Native", "Node.js", "PostgreSQL", "REST API"],
+    completionDate: "2025",
     teamSize: "3 developers",
     status: "completed",
   },
@@ -202,20 +186,20 @@ export const testimonials = [
   {
     quote:
       "Abhika Tech Solutions delivered a stunning website that exceeded our expectations. Their attention to detail and creative vision are unparalleled.",
-    name: "John Doe",
-    title: "CEO, Tech Innovators",
+    name: "Rahul Singh",
+    title: "Founder, Kalp Academy",
   },
   {
     quote:
       "The team was professional, responsive, and incredibly talented. They transformed our online presence and boosted our engagement significantly.",
-    name: "Jane Smith",
-    title: "Marketing Director, Creative Co.",
+    name: "Dharmesh Verma",
+    title: "Creative Co.",
   },
   {
     quote:
       "Working with Abhika Tech was a breeze. They understood our needs perfectly and delivered a high-quality product on time and within budget.",
-    name: "Sam Wilson",
-    title: "Founder, Startup Hub",
+    name: "Rishabh Paswan",
+    title: "Startup Hubs",
   },
 ];
 

@@ -8,6 +8,11 @@ import { useGsap } from "../motion/useGsap";
 
 const clips = ["up", "up", "up", "up"];
 
+function matchesFilter(project, active) {
+  if (active === "all") return true;
+  return (project.categories ?? [project.category]).includes(active);
+}
+
 function ProjectGrid({ active, innerRef }) {
   const scope = useGsap((root, mm) => {
     mm.add(MOTION, () => {
@@ -23,7 +28,8 @@ function ProjectGrid({ active, innerRef }) {
     <div ref={scope}>
       <div ref={innerRef} className="grid gap-8 md:grid-cols-2">
         {projects.map((project, index) => {
-          const visible = active === "all" || project.category === active;
+          const visible = matchesFilter(project, active);
+          const categoryLabel = (project.categories ?? [project.category]).join(" · ");
           return (
             <article
               key={project.id}
@@ -51,7 +57,7 @@ function ProjectGrid({ active, innerRef }) {
               </div>
               <div className="space-y-3 p-6">
                 <div className="flex justify-between text-xs tracking-wide text-text/60 uppercase">
-                  <span>{project.category}</span>
+                  <span>{categoryLabel}</span>
                   <span>
                     {project.completionDate} · {project.teamSize}
                   </span>
@@ -80,7 +86,7 @@ export default function ProjectsPage() {
   const bar = useRef(null);
   const gridRef = useRef(null);
   const flipState = useRef(null);
-  const any = projects.some((project) => active === "all" || project.category === active);
+  const any = projects.some((project) => matchesFilter(project, active));
 
   const choose = (id) => {
     const grid = gridRef.current;
